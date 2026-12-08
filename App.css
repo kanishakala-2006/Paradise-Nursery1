@@ -1,0 +1,62 @@
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f5fff5;
+}
+
+.navbar {
+  background-color: #236b3b;
+  color: white;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  margin: 10px;
+}
+
+h1, h2 {
+  color: #236b3b;
+  text-align: center;
+}
+
+.plant-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+.plant-card {
+  background: white;
+  padding: 15px;
+  width: 200px;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #cccccc;
+}
+
+.plant-card img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+}
+
+button {
+  background-color: #236b3b;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:disabled {
+  background-color: gray;
+}
