@@ -1,8 +1,42 @@
-
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background-color: #f5fff5;
+}
+
+.landing-page {
+  min-height: 100vh;
+  background-image: linear-gradient(
+    rgba(0, 0, 0, 0.4),
+    rgba(0, 0, 0, 0.4)
+  ), url("https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=1600");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+
+.landing-page h1 {
+  color: white;
+  font-size: 45px;
+}
+
+.landing-page p {
+  font-size: 20px;
+}
+
+.landing-page button {
+  background-color: #236b3b;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 18px;
 }
 
 .navbar {
