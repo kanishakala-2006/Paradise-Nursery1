@@ -1,7 +1,7 @@
 
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { addToCart } from "./CartSlice";
+import { addItem } from "./CartSlice";
 
 const plants = [
   {
@@ -18,7 +18,7 @@ const plants = [
     price: 300,
     category: "Air Purifying",
     description: "A beautiful flowering plant for indoor spaces.",
-    image: "https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?w=400"
+    image: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=400"
   },
   {
     id: 3,
@@ -185,7 +185,7 @@ function ProductList() {
 
                     <button
                       disabled={added}
-                      onClick={() => dispatch(addToCart(plant))}
+                      onClick={() => dispatch(addItem(plant))}
                     >
                       {added ? "Added to Cart" : "Add to Cart"}
                     </button>
