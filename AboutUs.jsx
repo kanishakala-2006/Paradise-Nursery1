@@ -3,12 +3,16 @@ import React from "react";
 
 function AboutUs() {
   return (
-    <div>
-      <h1>About Paradise Nursery</h1>
+    <div className="about-us">
+      <h2>About Paradise Nursery</h2>
       <p>
-        Paradise Nursery is an online plant shopping application.
-        We offer a variety of beautiful indoor plants to make your
-        home fresh, green and beautiful.
+        Welcome to Paradise Nursery! We believe that plants
+        bring happiness, freshness and beauty into every home.
+      </p>
+      <p>
+        Explore our collection of indoor plants, air-purifying
+        plants and succulents. Find the perfect green companion
+        for your home.
       </p>
     </div>
   );
