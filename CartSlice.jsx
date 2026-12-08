@@ -3,13 +3,11 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const cartSlice = createSlice({
   name: "cart",
-
   initialState: {
     items: []
   },
-
   reducers: {
-    addToCart: (state, action) => {
+    addItem: (state, action) => {
       const plant = state.items.find(
         item => item.id === action.payload.id
       );
@@ -24,45 +22,35 @@ const cartSlice = createSlice({
       }
     },
 
-    increaseQuantity: (state, action) => {
-      const plant = state.items.find(
-        item => item.id === action.payload
-      );
-
-      if (plant) {
-        plant.quantity += 1;
-      }
-    },
-
-    decreaseQuantity: (state, action) => {
-      const plant = state.items.find(
-        item => item.id === action.payload
-      );
-
-      if (plant) {
-        if (plant.quantity > 1) {
-          plant.quantity -= 1;
-        } else {
-          state.items = state.items.filter(
-            item => item.id !== action.payload
-          );
-        }
-      }
-    },
-
-    removeFromCart: (state, action) => {
+    removeItem: (state, action) => {
       state.items = state.items.filter(
         item => item.id !== action.payload
       );
+    },
+
+    updateQuantity: (state, action) => {
+      const { id, quantity } = action.payload;
+      const plant = state.items.find(
+        item => item.id === id
+      );
+
+      if (plant) {
+        if (quantity <= 0) {
+          state.items = state.items.filter(
+            item => item.id !== id
+          );
+        } else {
+          plant.quantity = quantity;
+        }
+      }
     }
   }
 });
 
 export const {
-  addToCart,
-  increaseQuantity,
-  decreaseQuantity,
-  removeFromCart
+  addItem,
+  removeItem,
+  updateQuantity
 } = cartSlice.actions;
 
 export default cartSlice.reducer;
