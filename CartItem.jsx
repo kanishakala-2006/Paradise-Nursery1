@@ -1,20 +1,33 @@
 
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
-import {
-  increaseQuantity,
-  decreaseQuantity,
-  removeFromCart
-} from "./CartSlice";
+import { removeItem, updateQuantity } from "./CartSlice";
 
 function CartItem({ onContinueShopping }) {
   const dispatch = useDispatch();
-  const cartItems = useSelector((state) => state.cart.items);
+
+  const cartItems = useSelector(
+    state => state.cart.items
+  );
 
   const total = cartItems.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
   );
+
+  const handleIncrease = (item) => {
+    dispatch(updateQuantity({
+      id: item.id,
+      quantity: item.quantity + 1
+    }));
+  };
+
+  const handleDecrease = (item) => {
+    dispatch(updateQuantity({
+      id: item.id,
+      quantity: item.quantity - 1
+    }));
+  };
 
   return (
     <div>
@@ -25,21 +38,34 @@ function CartItem({ onContinueShopping }) {
       ) : (
         <>
           <div className="plant-container">
-            {cartItems.map((item) => (
+            {cartItems.map(item => (
               <div className="plant-card" key={item.id}>
-                <img src={item.image} alt={item.name} />
-                <h3>{item.name}</h3>
-                <p>Unit Price: ₹{item.price}</p>
-                <p>Quantity: {item.quantity}</p>
-                <p>Subtotal: ₹{item.price * item.quantity}</p>
+                <img
+                  src={item.image}
+                  alt={item.name}
+                />
 
-                <button onClick={() => dispatch(decreaseQuantity(item.id))}>
+                <h3>{item.name}</h3>
+
+                <p>Unit Price: ₹{item.price}</p>
+
+                <p>Quantity: {item.quantity}</p>
+
+                <p>
+                  Subtotal: ₹{item.price * item.quantity}
+                </p>
+
+                <button onClick={() => handleDecrease(item)}>
                   -
                 </button>
-                <button onClick={() => dispatch(increaseQuantity(item.id))}>
+
+                <button onClick={() => handleIncrease(item)}>
                   +
                 </button>
-                <button onClick={() => dispatch(removeFromCart(item.id))}>
+
+                <button
+                  onClick={() => dispatch(removeItem(item.id))}
+                >
                   Delete
                 </button>
               </div>
@@ -47,6 +73,7 @@ function CartItem({ onContinueShopping }) {
           </div>
 
           <h2>Total Amount: ₹{total}</h2>
+
           <button onClick={() => alert("Coming Soon")}>
             Checkout
           </button>
