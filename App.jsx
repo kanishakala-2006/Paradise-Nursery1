@@ -1,6 +1,7 @@
 
 import React from "react";
-import { Provider, useSelector, configureStore } from "react-redux";
+import { Provider, useSelector } from "react-redux";
+import { configureStore } from "@reduxjs/toolkit";
 import cartReducer from "./CartSlice";
 import "./App.css";
 import ProductList from "./ProductList";
