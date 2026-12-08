@@ -1,30 +1,43 @@
 
 import React from "react";
+import { Provider, useSelector, configureStore } from "react-redux";
+import cartReducer from "./CartSlice";
 import "./App.css";
 import ProductList from "./ProductList";
 import CartItem from "./CartItem";
 import AboutUs from "./AboutUs";
 
-function App() {
+const store = configureStore({
+  reducer: { cart: cartReducer }
+});
+
+function NurseryApp() {
   const [page, setPage] = React.useState("home");
+  const cartItems = useSelector(state => state.cart.items);
+  const count = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
     <div>
       <nav className="navbar">
         <h2 style={{ color: "white" }}>Paradise Nursery</h2>
         <div>
-          <a href="#" onClick={() => setPage("home")}>Home</a>
-          <a href="#" onClick={() => setPage("plants")}>Plants</a>
-          <a href="#" onClick={() => setPage("cart")}>Cart</a>
-          <a href="#" onClick={() => setPage("about")}>About</a>
+          <a href="#home" onClick={() => setPage("home")}>Home</a>
+          <a href="#plants" onClick={() => setPage("plants")}>Plants</a>
+          <a href="#cart" onClick={() => setPage("cart")}>Cart ({count})</a>
         </div>
       </nav>
-
       {page === "home" && <AboutUs />}
       {page === "plants" && <ProductList />}
-      {page === "cart" && <CartItem />}
-      {page === "about" && <AboutUs />}
+      {page === "cart" && <CartItem onContinueShopping={() => setPage("plants")} />}
     </div>
+  );
+}
+
+function App() {
+  return (
+    <Provider store={store}>
+      <NurseryApp />
+    </Provider>
   );
 }
 
