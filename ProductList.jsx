@@ -199,4 +199,38 @@ function ProductList() {
   );
 }
 
+export function Navbar({ setPage }) {
+  const cartItems = useSelector(state => state.cart.items);
+
+  const count = cartItems.reduce(
+    (sum, item) => sum + item.quantity,
+    0
+  );
+
+  return (
+    <nav className="navbar">
+      <h2
+        style={{ color: "white", cursor: "pointer" }}
+        onClick={() => setPage("home")}
+      >
+        Paradise Nursery
+      </h2>
+
+      <div>
+        <a href="#home" onClick={() => setPage("home")}>
+          Home
+        </a>
+
+        <a href="#plants" onClick={() => setPage("plants")}>
+          Plants
+        </a>
+
+        <a href="#cart" onClick={() => setPage("cart")}>
+          🛒 Cart ({count})
+        </a>
+      </div>
+    </nav>
+  );
+}
+
 export default ProductList;
