@@ -10,27 +10,45 @@ function CartItem({ onContinueShopping }) {
     state => state.cart.items
   );
 
-  const total = cartItems.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0
-  );
+  const calculateTotalAmount = () => {
+    return cartItems.reduce(
+      (total, item) => total + item.quantity * item.price,
+      0
+    );
+  };
 
-  const handleIncrease = (item) => {
+  const calculateTotalCost = (item) => {
+    return item.quantity * item.price;
+  };
+
+  const handleIncrement = (item) => {
     dispatch(updateQuantity({
       id: item.id,
       quantity: item.quantity + 1
     }));
   };
 
-  const handleDecrease = (item) => {
-    dispatch(updateQuantity({
-      id: item.id,
-      quantity: item.quantity - 1
-    }));
+  const handleDecrement = (item) => {
+    if (item.quantity > 1) {
+      dispatch(updateQuantity({
+        id: item.id,
+        quantity: item.quantity - 1
+      }));
+    } else {
+      dispatch(removeItem(item.id));
+    }
+  };
+
+  const handleRemove = (item) => {
+    dispatch(removeItem(item.id));
+  };
+
+  const handleCheckout = () => {
+    alert("Coming Soon!");
   };
 
   return (
-    <div>
+    <div className="cart-container">
       <h1>Your Shopping Cart</h1>
 
       {cartItems.length === 0 ? (
@@ -39,32 +57,39 @@ function CartItem({ onContinueShopping }) {
         <>
           <div className="plant-container">
             {cartItems.map(item => (
-              <div className="plant-card" key={item.id}>
+              <div className="plant-card cart-item" key={item.id}>
+
                 <img
+                  className="cart-item-image"
                   src={item.image}
                   alt={item.name}
                 />
 
-                <h3>{item.name}</h3>
+                <h3 className="cart-item-name">
+                  {item.name}
+                </h3>
 
-                <p>Unit Price: ₹{item.price}</p>
+                <p className="cart-item-cost">
+                  Unit Price: ₹{item.price}
+                </p>
 
                 <p>Quantity: {item.quantity}</p>
 
                 <p>
-                  Subtotal: ₹{item.price * item.quantity}
+                  Subtotal: ₹{calculateTotalCost(item)}
                 </p>
 
-                <button onClick={() => handleDecrease(item)}>
+                <button onClick={() => handleDecrement(item)}>
                   -
                 </button>
 
-                <button onClick={() => handleIncrease(item)}>
+                <button onClick={() => handleIncrement(item)}>
                   +
                 </button>
 
                 <button
-                  onClick={() => dispatch(removeItem(item.id))}
+                  className="cart-item-delete"
+                  onClick={() => handleRemove(item)}
                 >
                   Delete
                 </button>
@@ -72,15 +97,23 @@ function CartItem({ onContinueShopping }) {
             ))}
           </div>
 
-          <h2>Total Amount: ₹{total}</h2>
+          <h2>
+            Total Cart Amount: ₹{calculateTotalAmount()}
+          </h2>
 
-          <button onClick={() => alert("Coming Soon")}>
+          <button
+            className="get-started-button1"
+            onClick={handleCheckout}
+          >
             Checkout
           </button>
         </>
       )}
 
-      <button onClick={onContinueShopping}>
+      <button
+        className="get-started-button"
+        onClick={onContinueShopping}
+      >
         Continue Shopping
       </button>
     </div>
